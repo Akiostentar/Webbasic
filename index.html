@@ -8,24 +8,32 @@
     <title>Webbasic</title>
     <link rel='stylesheet' href='main.css'>
     <script src="main.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js" integrity="sha512-YsR46MmyChktsyMMou+Bs74oCa/CDdwft7rJ5wlnmDzMj1mzqncsfJamEEf99Nk7IB0JpTMo5hS8rxB49FUktQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <body>
-    <h1>Welcome to Webbasic!</h1>
-    <!-- <p>to start using Webbasic, import some mp3 files bellow:</p> -->
-    <!-- <label for="audio-upload">Choose an audio file:</label>
-    <input type="file" id="audio-upload" accept="audio/*"> -->
+    <div id="introduction">
+        <h1>Welcome to Webbasic!</h1>
+        <p>to start using Webbasic, import some mp3 files bellow:</p>
+        <label class="file-upload" for="audio-upload">
+            Choose an audio file:
+            <input type="file" id="audio-upload" accept="audio/*">
+            
+            <i class="fa-solid fa-folder "></i>
+        </label>
+    </div>
+    
 
-    <div id="music-player">
-        <img id="song-cover" src="Music\that band cover.jpg">
+    <div id="music-player" class="hidden">
+        <img id="song-cover" src="">
         <div id="song-name">Song Name</div>
         <div id="song-artist">Artist Name</div>
 
         <input id="slider-song" type="range">
         <div id="music-buttons">
-            <i id="shuffle-song" class="fa-solid fa-shuffle"></i>
-            <i id="prev-song" class="fa-solid fa-backward-step fa-2x" ></i>
-            <i id="playpause-song" class="fa-solid fa-play fa-3x"></i>
-            <i id="next-song" class="fa-solid fa-forward-step fa-2x"></i>
-            <i id="repeat-song" class="fa-solid fa-repeat"></i>
+            <i id="shuffle-song" class="buttons fa-solid fa-shuffle"></i>
+            <i id="prev-song" class="buttons fa-solid fa-backward-step fa-2x" ></i>
+            <i id="playpause-song" class="buttons fa-solid fa-play fa-3x"></i>
+            <i id="next-song" class="buttons fa-solid fa-forward-step fa-2x"></i>
+            <i id="repeat-song" class="buttons fa-solid fa-repeat"></i>
         </div>
     </div> 
 </body>

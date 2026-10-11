@@ -34,16 +34,14 @@ let currentSongIndex = 0;
 updateSong();
 
 prevSongButton.addEventListener("click", () => {
-    console.log("next")
     if (currentSongIndex == 0) {
         return;
     }
     currentSongIndex--;
-    updateSong();
+    updateSong(); 
 })
 
 nextSongButton.addEventListener("click", () => {
-    console.log("previous")
     if (currentSongIndex == songs.length - 1) {
         return;
     }
@@ -76,6 +74,9 @@ function updateSong() {
         songSlider.value = 0;
         songSlider.max = audio.duration;
     }
+    if (playpauseButton.classList.contains("fa-pause")) {
+        audio.play();
+    }
 }
 
 songSlider.addEventListener("change", () => {
@@ -83,7 +84,6 @@ songSlider.addEventListener("change", () => {
 })
 
 function moveSlider() {
-        console.log("AUGH KEEP GOING!")
         songSlider.value = audio.currentTime;
 };
 

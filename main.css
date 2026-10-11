@@ -1,13 +1,13 @@
 body{
     margin: 0;
     padding: 0;
-    background-color: black;
+    /* background-color: black; */
     margin-top: 5rem;
 }  
 
-h1, p, #music-player {
+h1, p, #music-player, #introduction{
     text-align: center;
-    color: white;
+    /* color: white; */
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
@@ -46,4 +46,23 @@ h1, p, #music-player {
 
 #slider-song::-webkit-slider-thumb{
     border-color: pink;
+}
+
+input[type="file"]{
+    display: none;
+}
+
+.file-upload {
+    background-color: pink;
+    font-size: 2rem;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.file-upload:hover, .buttons:hover {
+    cursor: pointer;
+}
+
+.hidden {
+    visibility: hidden;
 }
