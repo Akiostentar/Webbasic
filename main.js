@@ -166,7 +166,7 @@ function moveSlider() {
 setInterval(moveSlider, 1000);
 
 
-// Audio Visualizer 
+// Audio Visualizer
 audio.onplay = () => { // upon playing the song
     if (!audioCtx) { // make sure everything is only initialized once
         audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
@@ -177,8 +177,8 @@ audio.onplay = () => { // upon playing the song
         source.connect(analyzer); // connect analyzer to the audio 
         analyzer.connect(audioCtx.destination); // send to your speakers
 
-        analyzer.fftSize = 512; // scary fast fourier transform, the math that lets this happen
-        fftSize: analyzer.smoothingTimeConstant = 0.8;
+        analyzer.fftSize = 8192 ; // scary fast fourier transform, the math that lets this happen
+        fftSize: analyzer.smoothingTimeConstant = 0.85;
 
         data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
@@ -201,7 +201,7 @@ function draw() { // define a function called 'draw'
         ctx.fillRect(
             i * barWidth,
             canvas.height - height,
-            barWidth,
+            barWidth + 2,
             height
         ); // create one bar!
     }
