@@ -3,44 +3,49 @@
     
 <head>
     <meta charset='utf-8'>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <meta name='viewport' content='width=device-width, initial-scale=1'>
+
     <title>Webbasic</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel='stylesheet' href='main.css'>
-    <script src="main.js" defer></script>
+    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js" integrity="sha512-YsR46MmyChktsyMMou+Bs74oCa/CDdwft7rJ5wlnmDzMj1mzqncsfJamEEf99Nk7IB0JpTMo5hS8rxB49FUktQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="main.js" defer></script>
+</head>
+
 <body>
-    <div id="introduction">
-        <h1>Welcome to Webbasic!</h1>
-        <p>to start using Webbasic, import some mp3 files bellow:</p>
-    </div>
-    
-    <div id="file">
-        <label class="file-upload" for="audio-upload">
-            Choose an audio file:
-            <input type="file" id="audio-upload" accept="audio/*">
-            <i class="fa-solid fa-folder "></i>
-        </label>
-    </div>
-    
+    <canvas id="canvas"></canvas>
 
-    <div id="music-player" class="hidden"> <!-- toggle if needed to be hidden or not -->
-        <img id="song-cover" src=""> <!-- keep blank -->
-        <div id="song-name">Song Name</div>
-        <div id="song-artist">Artist Name</div>
-
-        <input id="slider-song" type="range">
-        <div id="music-buttons">
-            <i id="shuffle-song" class="buttons fa-solid fa-shuffle"></i>
-            <i id="prev-song" class="buttons fa-solid fa-backward-step fa-2x" ></i>
-            <i id="playpause-song" class="buttons fa-solid fa-play fa-3x"></i>
-            <i id="next-song" class="buttons fa-solid fa-forward-step fa-2x"></i>
-            <i id="repeat-song" class="buttons fa-solid fa-repeat"></i>
-        </div> 
-        
-        <div id="audio-visualizer">
-            <canvas id="canvas" width="800" height="300"></canvas>
+    <main class="content">
+        <div id="introduction">
+            <h1>Welcome to Webbasic!</h1>
+            <p>to start using Webbasic, import some mp3 files bellow:</p>
         </div>
-    </div>
+        
+        <div id="file">
+            <label class="file-upload" for="audio-upload">
+                Choose an audio file:
+                <input type="file" id="audio-upload" accept="audio/*">
+                <i class="fa-solid fa-folder "></i>
+            </label>
+        </div>
+        
+
+        <div id="music-player" class="hidden"> <!-- toggle if needed to be hidden or not -->
+            <img id="song-cover" src=""> <!-- keep blank -->
+            <div id="song-name">Song Name</div>
+            <div id="song-artist">Artist Name</div>
+
+            <input id="slider-song" type="range">
+            <div id="music-buttons">
+                <i id="shuffle-song" class="buttons fa-solid fa-shuffle"></i>
+                <i id="prev-song" class="buttons fa-solid fa-backward-step fa-2x" ></i>
+                <i id="playpause-song" class="buttons fa-solid fa-play fa-3x"></i>
+                <i id="next-song" class="buttons fa-solid fa-forward-step fa-2x"></i>
+                <i id="repeat-song" class="buttons fa-solid fa-repeat"></i>
+            </div> 
+        </div>
+    </main>
 </body>
 </html>

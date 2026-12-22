@@ -14,6 +14,18 @@ const file = document.getElementById("file"); // file uploader
 const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 
+function fitCanvas() {
+    const ratio = window.devicePixelRatio || 1;
+    const box = canvas.getBoundingClientRect();
+
+    canvas.width = Math.round(box.width * ratio);
+    canvas.height = Math.round(box.height * ratio);
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+window.addEventListener("resize", fitCanvas);
+
 let songs = [];
 
 let audioCtx; // lets us interact with the browser's audio
@@ -28,6 +40,8 @@ document.querySelector("input").addEventListener("change", (event) => {
     document.getElementById("music-player").classList.remove("hidden")
     document.getElementById("introduction").classList.add("hidden")
 
+    fitCanvas();
+    
     console.log("hey look it changed");
 
     if (songs.length > 0) {
@@ -160,13 +174,13 @@ audio.onplay = () => { // upon playing the song
         source.connect(analyzer); // connect analyzer to the audio 
         analyzer.connect(audioCtx.destination); // send to your speakers
 
-        analyzer.fftSize = 1024; // scary fast fourier transform, the math that lets this happen
+        analyzer.fftSize = 2048; // scary fast fourier transform, the math that lets this happen
+        fftSize: analyzer.smoothingTimeConstant = 0.8;
 
         data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
         console.log(draw());
     }
-
     audioCtx.resume();
 };
 
@@ -176,8 +190,6 @@ function draw() { // define a function called 'draw'
     ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
     const barWidth = canvas.width / data.length; // define a bar width
-
-    
 
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
         ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;

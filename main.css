@@ -1,85 +1,100 @@
-body{
-    margin: 0;
-    padding: 0;
-    background-color: black;
-    margin-top: 3rem;
-}  
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
 
-h1, p, #music-player, #introduction, #file{
-    text-align: center;
-    color: white;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+body {
+  padding-top: 3rem;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+h1, p, #music-player, #introduction, #file {
+  text-align: center;
+  color: white;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
 #file {
-    margin: 3rem;
+  margin: 3rem;
 }
 
 #music-player {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
 }
 
-#song-name{
-    margin-top: 20px;
-    font-size: 1.25rem;
+#song-name {
+  margin-top: 20px;
+  font-size: 1.25rem;
 }
 
-#music-buttons{
-    display: flex;
-    align-items: center;
-    margin-top: 20px
+#music-buttons {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
 }
 
 #music-buttons i {
-    padding: 10px;
+  padding: 10px;
 }
 
 #song-cover {
-    position: relative;
-    height: 18.75rem;
-    width: 18.75rem;
-    border-radius: 10px;
-    background-color: rgb(52, 51, 51);
-    border: 1px solid white;
-    object-fit: cover;
+  position: relative;
+  height: 18.75rem;
+  width: 18.75rem;
+  border-radius: 10px;
+  background-color: rgb(52, 51, 51);
+  border: 1px solid white;
+  object-fit: cover;
 }
-
 
 #slider-song {
-    width: 500px;
-    accent-color: pink;
+  width: min(500px, 85vw);
+  accent-color: pink;
 }
 
-#slider-song::-webkit-slider-thumb{
-    border-color: pink;
+#slider-song::-webkit-slider-thumb {
+  border-color: pink;
 }
 
-input[type="file"]{
-    display: none;
+input[type="file"] {
+  display: none;
 }
 
 .file-upload {
-    background-color: rgb(52, 51, 51);;
-    font-size: 2rem;
-    padding: 30px;
-    border-radius: 10px;
+  background-color: rgb(52, 51, 51);
+  font-size: 2rem;
+  padding: 30px;
+  border-radius: 10px;
 }
 
 .file-upload:hover, .buttons:hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .hidden {
-    display: none !important;
+  display: none !important;
 }
 
 #canvas {
-    display: block;
-    margin: 0 auto;
-    border: 2px solid #ffffff;
-    border-radius: 8px;
+  background-color: black;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
 }
