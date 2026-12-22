@@ -14,6 +14,12 @@ const file = document.getElementById("file"); // file uploader
 const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 
+const volumeSlider = document.getElementById('slider-volume');
+const muteBtn = document.getElementById('mute-song');
+
+let lastVolume = 1;
+
+// Audio Visualizer
 function fitCanvas() {
     const ratio = window.devicePixelRatio || 1;
     const box = canvas.getBoundingClientRect();
@@ -35,14 +41,13 @@ let currentSongIndex = 0;
 
 const jsmediatags = window.jsmediatags;
 
+// Main Audio Player
 document.querySelector("input").addEventListener("change", (event) => {
     const file = event.target.files[0];
     document.getElementById("music-player").classList.remove("hidden")
     document.getElementById("introduction").classList.add("hidden")
 
     fitCanvas();
-    
-    console.log("hey look it changed");
 
     if (songs.length > 0) {
         URL.revokeObjectURL(songs[0].audio);
@@ -161,9 +166,7 @@ function moveSlider() {
 setInterval(moveSlider, 1000);
 
 
-
-
-
+// Audio Visualizer 
 audio.onplay = () => { // upon playing the song
     if (!audioCtx) { // make sure everything is only initialized once
         audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
@@ -174,7 +177,7 @@ audio.onplay = () => { // upon playing the song
         source.connect(analyzer); // connect analyzer to the audio 
         analyzer.connect(audioCtx.destination); // send to your speakers
 
-        analyzer.fftSize = 2048; // scary fast fourier transform, the math that lets this happen
+        analyzer.fftSize = 512; // scary fast fourier transform, the math that lets this happen
         fftSize: analyzer.smoothingTimeConstant = 0.8;
 
         data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
@@ -204,3 +207,45 @@ function draw() { // define a function called 'draw'
     }
     requestAnimationFrame(draw)
 }
+
+
+// Volume Slider JS
+function updateSliderFill(value) {
+  const percentage = value * 100;
+  volumeSlider.style.setProperty('--progress', `${percentage}%`);
+}
+
+// Adjust volume when dragging the slider
+volumeSlider.addEventListener('input', (e) => {
+  const val = parseFloat(e.target.value);
+  audio.volume = val;
+  audio.muted = val === 0;
+  
+  if (audio.muted) {
+    muteBtn.classList.add("fa-volume-mute")
+    muteBtn.classList.remove("fa-volume")
+  }
+  else {
+    muteBtn.classList.remove("fa-volume-mute")
+    muteBtn.classList.add("fa-volume")
+  }
+  updateSliderFill(val);
+});
+
+// Toggle mute when clicking the button
+muteBtn.addEventListener('click', () => {
+  if (audio.muted || audio.volume === 0) {
+    audio.muted = false;
+    audio.volume = lastVolume;
+    volumeSlider.value = lastVolume;
+    muteBtn.classList.remove("fa-volume-mute")
+    muteBtn.classList.add("fa-volume")
+    updateSliderFill(lastVolume);
+  } else {
+    audio.muted = true;
+    volumeSlider.value = 0;
+    muteBtn.classList.add("fa-volume-mute")
+    muteBtn.classList.remove("fa-volume")
+    updateSliderFill(0);
+  }
+});
