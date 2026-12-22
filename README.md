@@ -13,6 +13,6 @@ A repository containing files for Webbasic, a web-based music player with an aud
 ## Important Notes:
 - There aren't any demo songs at the moment, so you have to upload a song yourself.
 - Any song that does not have a cover will have a placeholder for it.
-- There are some buttons that do not work (e.g. shuffle and loop), these will be added in future updates
+- There are some buttons that do not work (e.g. shuffle, loop, previous and next), these features will be added in future updates
 - This repository will not just be used for Advent, it will be used for any future updates made to Webbasic.
 - This is still a work in progress! There may be some bugs and formatting that may need fixing!
