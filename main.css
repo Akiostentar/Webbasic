@@ -18,9 +18,10 @@ h1, p, #music-player, #introduction, #file {
   font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
-main {
+/* SAVE FOR LATER
+/* main {
   opacity: 50%;
-}
+} */
 
 #file {
   margin: 3rem;
