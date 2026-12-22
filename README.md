@@ -12,5 +12,6 @@ A repository containing files for Webbasic, a web-based music player with an aud
 
 ## Important Notes:
 - There aren't any demo songs at the moment, so you have to upload a song yourself.
+- Any song that does not have a cover will have a placeholder for it.
 - This repository will not just be used for Advent, it will be used for any future updates made to Webbasic.
 - This is still a work in progress! There may be some bugs and formatting that may need fixing!
