@@ -13,17 +13,19 @@
     <div id="introduction">
         <h1>Welcome to Webbasic!</h1>
         <p>to start using Webbasic, import some mp3 files bellow:</p>
+    </div>
+    
+    <div id="file">
         <label class="file-upload" for="audio-upload">
             Choose an audio file:
             <input type="file" id="audio-upload" accept="audio/*">
-            
             <i class="fa-solid fa-folder "></i>
         </label>
     </div>
     
 
-    <div id="music-player" class="hidden">
-        <img id="song-cover" src="">
+    <div id="music-player" class="hidden"> <!-- toggle if needed to be hidden or not -->
+        <img id="song-cover" src=""> <!-- keep blank -->
         <div id="song-name">Song Name</div>
         <div id="song-artist">Artist Name</div>
 
@@ -34,7 +36,11 @@
             <i id="playpause-song" class="buttons fa-solid fa-play fa-3x"></i>
             <i id="next-song" class="buttons fa-solid fa-forward-step fa-2x"></i>
             <i id="repeat-song" class="buttons fa-solid fa-repeat"></i>
+        </div> 
+        
+        <div id="audio-visualizer">
+            <canvas id="canvas" width="800" height="300"></canvas>
         </div>
-    </div> 
+    </div>
 </body>
 </html>

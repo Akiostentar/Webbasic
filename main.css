@@ -1,14 +1,18 @@
 body{
     margin: 0;
     padding: 0;
-    /* background-color: black; */
-    margin-top: 5rem;
+    background-color: black;
+    margin-top: 3rem;
 }  
 
-h1, p, #music-player, #introduction{
+h1, p, #music-player, #introduction, #file{
     text-align: center;
-    /* color: white; */
+    color: white;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+#file {
+    margin: 3rem;
 }
 
 #music-player {
@@ -16,6 +20,7 @@ h1, p, #music-player, #introduction{
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    position: relative;
 }
 
 #song-name{
@@ -34,10 +39,15 @@ h1, p, #music-player, #introduction{
 }
 
 #song-cover {
+    position: relative;
     height: 18.75rem;
     width: 18.75rem;
     border-radius: 10px;
+    background-color: rgb(52, 51, 51);
+    border: 1px solid white;
+    object-fit: cover;
 }
+
 
 #slider-song {
     width: 500px;
@@ -53,7 +63,7 @@ input[type="file"]{
 }
 
 .file-upload {
-    background-color: pink;
+    background-color: rgb(52, 51, 51);;
     font-size: 2rem;
     padding: 30px;
     border-radius: 10px;
@@ -64,5 +74,12 @@ input[type="file"]{
 }
 
 .hidden {
-    visibility: hidden;
+    display: none !important;
+}
+
+#canvas {
+    display: block;
+    margin: 0 auto;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
 }
